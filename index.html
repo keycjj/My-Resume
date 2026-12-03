@@ -1,0 +1,1978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KC JAO | My Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #fff0df;
+    color: #583b2e;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 32%;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #ffad55, #f47b25, #dc5b16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 75px 18px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 20;
+    box-shadow: 7px 0 25px rgba(125,70,30,.15);
+    overflow: hidden;
+}
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,.10);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+}
+
+.sidebar::after {
+    content: "✦  ✧  ✦";
+    position: absolute;
+    bottom: 170px;
+    right: 15px;
+    color: rgba(255,255,255,.25);
+    font-size: 25px;
+    letter-spacing: 8px;
+    transform: rotate(-15deg);
+}
+
+/* PROFILE */
+
+.profile-container {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid #fff3e5;
+    box-shadow: 0 8px 20px rgba(80,40,10,.2),
+                0 0 0 8px rgba(255,255,255,.13);
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    perspective: 1000px;
+}
+
+.profile-flipper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    animation: profileFlip 5s infinite;
+}
+
+.profile {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.profile-front { transform: rotateY(0deg); }
+.profile-back { transform: rotateY(180deg); }
+
+@keyframes profileFlip {
+    0%, 40% { transform: rotateY(0deg); }
+    50%, 90% { transform: rotateY(180deg); }
+    100% { transform: rotateY(360deg); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.sidebar h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: white;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 5px 0 15px;
+    text-align: center;
+    text-shadow: 2px 3px 5px rgba(100,40,10,.15);
+    position: relative;
+    z-index: 2;
+}
+
+.sidebar-line {
+    width: 75px;
+    height: 4px;
+    background: rgba(255,255,255,.75);
+    border-radius: 20px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 5px;
+    position: relative;
+    z-index: 2;
+}
+
+nav button {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.75);
+    padding: 15px 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff8ef, #ffe7ce);
+    color: #a64f1d;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 6px 12px rgba(100,40,10,.13);
+    transition: .35s ease;
+}
+
+nav button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(255,255,255,.65), transparent);
+    transform: skewX(-20deg);
+    transition: .6s;
+}
+
+nav button:hover::before { left: 150%; }
+
+nav button .nav-icon {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border-radius: 12px;
+    background: #ffdfbd;
+    color: #d96620;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.7);
+    transition: .35s;
+}
+
+nav button .nav-text {
+    flex: 1;
+    text-align: left;
+    letter-spacing: .5px;
+}
+
+nav button .nav-star {
+    font-size: 11px;
+    color: #e9954d;
+    opacity: .8;
+}
+
+nav button:hover,
+nav button.active {
+    background: linear-gradient(135deg, #713b20, #8c4a27);
+    color: white;
+    border-color: #fff0df;
+    transform: translateX(6px);
+    box-shadow: 0 8px 17px rgba(80,35,10,.25);
+}
+
+nav button:hover .nav-icon,
+nav button.active .nav-icon {
+    background: #ffad55;
+    color: #713b20;
+    transform: rotate(-8deg) scale(1.08);
+}
+
+nav button:hover .nav-star,
+nav button.active .nav-star {
+    color: #ffcf91;
+}
+
+.sidebar-footer {
+    color: white;
+    font-size: 11px;
+    text-align: center;
+    margin-top: auto;
+    padding-top: 25px;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    width: 68%;
+    margin-left: 32%;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255,173,85,.14), transparent 25%),
+        radial-gradient(circle at 10% 90%, rgba(244,123,37,.10), transparent 25%),
+        #fff0df;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-content::before {
+    content: "✦";
+    position: absolute;
+    top: 7%;
+    right: 10%;
+    font-size: 55px;
+    color: rgba(244,123,37,.18);
+    animation: rotate 10s linear infinite;
+}
+
+.main-content::after {
+    content: "✧";
+    position: absolute;
+    bottom: 8%;
+    left: 8%;
+    font-size: 65px;
+    color: rgba(244,123,37,.18);
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* WELCOME */
+
+.welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 65vh;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-box {
+    background: linear-gradient(135deg, #ffad55, #f47b25, #dc5b16);
+    padding: 35px 45px;
+    border-radius: 25px;
+    border: 4px solid #bd5419;
+    box-shadow: 0 12px 25px rgba(100,50,10,.2),
+                inset 0 3px 8px rgba(255,255,255,.2);
+    animation: welcomeMove 2.2s ease-in-out infinite;
+}
+
+.welcome-box h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: white;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-box h1 span {
+    display: inline-block;
+    transform-origin: 70% 70%;
+    animation: wave 1.5s ease-in-out infinite;
+}
+
+@keyframes welcomeMove {
+    0%,100% { transform: translateY(0) rotate(0); }
+    20% { transform: translateY(-7px) rotate(-2deg); }
+    40% { transform: translateY(3px) rotate(2deg); }
+    60% { transform: translateY(-5px) rotate(-1.5deg); }
+    80% { transform: translateY(4px) rotate(1.5deg); }
+}
+
+@keyframes wave {
+    0%,100% { transform: rotate(0); }
+    20% { transform: rotate(20deg); }
+    40% { transform: rotate(-10deg); }
+    60% { transform: rotate(20deg); }
+    80% { transform: rotate(-5deg); }
+}
+
+/* PANELS */
+
+.book-panel {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: rgba(255,250,244,.95);
+    border: 2px solid #ffdfbd;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 12px 30px rgba(120,65,25,.13),
+                inset 0 0 15px rgba(255,255,255,.7);
+    position: relative;
+    z-index: 4;
+}
+
+.book-panel::before {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    color: rgba(244,123,37,.25);
+    font-size: 28px;
+}
+
+.book-panel.open {
+    display: block;
+    animation: pageOpen .7s ease;
+}
+
+@keyframes pageOpen {
+    from {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-35deg);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0);
+    }
+}
+
+.book-panel h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #e96c20;
+    font-size: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.book-panel p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+/* ABOUT */
+
+.about-intro {
+    background: #fff0df;
+    border-left: 5px solid #ed792c;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 12px rgba(120,65,25,.06);
+}
+
+/* HOBBIES */
+
+.hobbies-title {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.hobbies-container {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.hobby-item {
+    background: #fff0df;
+    border: 1px solid #f5c18f;
+    border-radius: 17px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: .3s ease;
+    min-height: 75px;
+    box-shadow: 0 4px 10px rgba(120,65,25,.05);
+}
+
+.hobby-item:hover {
+    transform: translateX(6px);
+    background: #ffe1c2;
+    box-shadow: 0 8px 15px rgba(120,65,25,.12);
+}
+
+.hobby-item span {
+    font-size: 28px;
+    min-width: 35px;
+}
+
+.hobby-item p {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    margin: 0;
+}
+
+/* CONTACT */
+
+.contact-intro {
+    text-align: center !important;
+    color: #a17a62;
+    margin-bottom: 20px;
+}
+
+.info {
+    background: #fff0df;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 14px 0;
+    line-height: 1.8;
+    border: 1px solid #f5c18f;
+    border-left: 5px solid #ed792c;
+    transition: .3s;
+    box-shadow: 0 4px 10px rgba(120,65,25,.05);
+}
+
+.info:hover {
+    transform: translateX(5px);
+    background: #ffe5ca;
+}
+
+.info strong { color: #c45d1c; }
+
+.contact-link {
+    color: #583b2e !important;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+    display: inline-block;
+}
+
+.contact-link:hover {
+    color: #c45d1c !important;
+    text-decoration: underline;
+}
+
+.tap-label {
+    display: inline-block;
+    color: #e96c20;
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 7px;
+    white-space: nowrap;
+}
+
+/* EDUCATION */
+
+.education-timeline {
+    border-left: 3px solid #f4a05a;
+    margin-left: 12px;
+    padding-left: 25px;
+}
+
+.education-item {
+    background: #fff0df;
+    padding: 20px;
+    border-left: 5px solid #ed792c;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    min-height: 90px;
+    transition: .3s;
+    position: relative;
+    box-shadow: 0 5px 12px rgba(120,65,25,.07);
+}
+
+.education-item::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #f47b25;
+    border: 4px solid #fff0df;
+    border-radius: 50%;
+    left: -36px;
+    top: 25px;
+    box-shadow: 0 0 0 2px #f4a05a;
+}
+
+.education-item:hover {
+    transform: translateX(6px);
+    background: #ffe5ca;
+}
+
+.education-item h3 {
+    margin: 0 0 8px;
+    color: #c45d1c;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+}
+
+.education-item p {
+    margin: 0;
+    text-align: left;
+    color: #79523d;
+}
+
+.education-icon {
+    color: #ed792c;
+    margin-right: 8px;
+}
+
+/* CLOSE BUTTON */
+
+.close-btn {
+    display: block;
+    margin: 25px auto 0;
+    border: 2px solid #bd5419;
+    background: linear-gradient(135deg,#ffad55,#ed792c);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(120,65,25,.15);
+    transition: .3s;
+}
+
+.close-btn:hover {
+    background: #713b20;
+    border-color: #713b20;
+    transform: scale(1.06);
+}
+
+/* CONTACT POPUP OVERLAY */
+
+.contact-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 27, 18, .65);
+    backdrop-filter: blur(7px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.contact-overlay.show {
+    display: flex;
+    animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.app-window {
+    width: 100%;
+    max-width: 390px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #ed9145 #fff0df;
+    border-radius: 27px;
+    background: #fffaf4;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    position: relative;
+    animation: popup .35s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.app-close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+    z-index: 5;
+    border: none;
+    background: rgba(255,255,255,.8);
+    color: #583b2e;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.1);
+}
+
+/* PHONE SCREEN */
+
+.phone-screen {
+    min-height: 560px;
+    padding: 35px 25px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(160deg, #3d332e, #211d1b, #121212);
+    border-radius: 27px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.phone-status {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #ddd;
+    margin-bottom: 50px;
+}
+
+.phone-avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 4px solid #ffad55;
+    object-fit: cover;
+    box-shadow: 0 0 25px rgba(255,173,85,.3);
+    margin-bottom: 22px;
+}
+
+.phone-screen h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.phone-screen .number {
+    color: #d9d2cd;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.call-status {
+    color: #ffbd7a;
+    font-size: 13px;
+    margin-bottom: 55px;
+    min-height: 20px;
+}
+
+.call-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.call-action {
+    border: none;
+    background: transparent;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.call-action i {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #4b4b4b;
+    font-size: 18px;
+}
+
+.call-action.end i { background: #e94343; }
+.call-action.call i { background: #29b75e; }
+
+.call-action.active i {
+    background: #ffad55;
+    color: #583b2e;
+}
+
+/* EMAIL SCREEN */
+
+.email-screen {
+    padding: 27px 22px;
+    background: #fffaf4;
+    border-radius: 27px;
+}
+
+.email-header {
+    background: linear-gradient(135deg,#ffad55,#ed792c);
+    color: white;
+    padding: 25px 15px 20px;
+    margin: -27px -22px 20px;
+    border-radius: 27px 27px 0 0;
+}
+
+.email-header h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+}
+
+.email-header p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.email-field { margin: 15px 0; }
+
+.email-field label {
+    display: block;
+    color: #c45d1c;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.email-field input,
+.email-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f2c99f;
+    border-radius: 12px;
+    background: #fff3e5;
+    color: #583b2e;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.email-field input:focus,
+.email-field textarea:focus {
+    border-color: #ed792c;
+    box-shadow: 0 0 0 3px rgba(237,121,44,.12);
+}
+
+.email-field textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.send-email-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg,#ffad55,#e96c20);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.send-email-btn:hover {
+    background: #713b20;
+    transform: translateY(-2px);
+}
+
+/* INSTAGRAM SCREEN */
+
+.ig-screen {
+    background: #fff;
+    border-radius: 27px;
+    color: #262626;
+}
+
+.ig-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 18px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: white;
+}
+
+.ig-topbar h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+}
+
+.ig-profile { padding: 25px 18px 15px; }
+
+.ig-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ig-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    padding: 3px;
+    border: 2px solid #e66d31;
+    object-fit: cover;
+}
+
+.ig-stats {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    gap: 8px;
+}
+
+.ig-stats strong {
+    display: block;
+    font-size: 16px;
+}
+
+.ig-stats span {
+    font-size: 10px;
+    color: #666;
+}
+
+.ig-username {
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.ig-bio {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 5px;
+    color: #444;
+}
+
+.ig-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.ig-follow,
+.ig-message {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.ig-follow {
+    background: #e96c20;
+    color: white;
+}
+
+.ig-follow.following {
+    background: #eee;
+    color: #333;
+}
+
+.ig-message {
+    background: #eee;
+    color: #333;
+}
+
+.ig-message:hover {
+    background: #ffe2c8;
+}
+
+.ig-tabs {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    color: #777;
+    position: sticky;
+    top: 62px;
+    background: white;
+    z-index: 3;
+}
+
+.ig-tabs .selected { color: #e96c20; }
+
+.ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding: 2px;
+}
+
+.ig-grid-item {
+    aspect-ratio: 1;
+    background: linear-gradient(145deg,#ffe2c3,#f4a05a,#c45d1c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+}
+
+.ig-grid-item:nth-child(2) {
+    background: linear-gradient(145deg,#f8c9a0,#e98545);
+}
+
+.ig-grid-item:nth-child(3) {
+    background: linear-gradient(145deg,#ffe9d4,#d66e31);
+}
+
+/* GITHUB SCREEN */
+
+.github-screen {
+    background: #ffffff;
+    color: #24292f;
+    border-radius: 27px;
+    padding-bottom: 20px;
+}
+
+.github-header {
+    background: #24292f;
+    color: white;
+    padding: 22px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+}
+
+.github-header i { font-size: 30px; }
+
+.github-header h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+}
+
+.github-profile {
+    text-align: center;
+    padding: 25px 20px 18px;
+    background: #fffaf4;
+}
+
+.github-avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f4a05a;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+    margin-bottom: 12px;
+}
+
+.github-profile h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    color: #24292f;
+}
+
+.github-username {
+    color: #777;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.github-bio {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #555;
+    margin: 14px 0;
+}
+
+.github-follow {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d0d7de;
+    border-radius: 9px;
+    background: #f6f8fa;
+    color: #24292f;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.github-follow:hover { background: #eaeef2; }
+
+.github-follow.following {
+    background: #fff;
+    color: #24292f;
+}
+
+.github-stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 17px;
+    font-size: 11px;
+    color: #656d76;
+}
+
+.github-stats strong { color: #24292f; }
+
+.github-repositories { padding: 20px; }
+
+.github-repositories h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    margin-bottom: 13px;
+    color: #24292f;
+}
+
+.github-repo {
+    border: 1px solid #d8dee4;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 11px;
+    background: #fff;
+}
+
+.github-repo h5 {
+    color: #0969da;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.github-repo p {
+    color: #656d76;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 9px;
+}
+
+.github-repo span {
+    color: #656d76;
+    font-size: 10px;
+}
+
+/* NOTIFICATION */
+
+.app-toast {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    background: #583b2e;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 25px;
+    font-size: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+}
+
+.app-toast.show {
+    display: block;
+    animation: fadeIn .25s ease;
+}
+
+/* SCROLLBAR */
+
+.book-panel::-webkit-scrollbar,
+.app-window::-webkit-scrollbar {
+    width: 7px;
+}
+
+.book-panel::-webkit-scrollbar-track,
+.app-window::-webkit-scrollbar-track {
+    background: #fff0df;
+    border-radius: 20px;
+}
+
+.book-panel::-webkit-scrollbar-thumb,
+.app-window::-webkit-scrollbar-thumb {
+    background: #ed9145;
+    border-radius: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 36%;
+        padding: 60px 9px 22px;
+    }
+
+    .profile-container {
+        width: 105px;
+        height: 105px;
+        border-width: 4px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+        margin-top: 5px;
+        margin-bottom: 12px;
+    }
+
+    .sidebar-line {
+        width: 55px;
+        height: 3px;
+        margin-bottom: 15px;
+    }
+
+    nav {
+        gap: 12px;
+        margin-top: 5px;
+    }
+
+    nav button {
+        font-size: 11px;
+        padding: 9px 6px;
+        gap: 6px;
+        border-radius: 14px;
+    }
+
+    nav button .nav-icon {
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+        font-size: 11px;
+        border-radius: 9px;
+    }
+
+    nav button .nav-star { font-size: 8px; }
+
+    .sidebar-footer { font-size: 9px; }
+
+    .main-content {
+        width: 64%;
+        margin-left: 36%;
+        padding: 12px;
+    }
+
+    .welcome-box {
+        padding: 25px 12px;
+        border-radius: 17px;
+    }
+
+    .welcome-box h1 {
+        font-size: 27px;
+        letter-spacing: 1px;
+    }
+
+    .book-panel {
+        padding: 22px 13px;
+        border-radius: 18px;
+        max-height: 90vh;
+    }
+
+    .book-panel h2 { font-size: 23px; }
+    .book-panel p { font-size: 12px; }
+
+    .hobbies-container { gap: 10px; }
+
+    .hobby-item {
+        padding: 13px 10px;
+        min-height: 65px;
+        gap: 12px;
+    }
+
+    .hobby-item span {
+        font-size: 24px;
+        min-width: 30px;
+    }
+
+    .hobby-item p { font-size: 11px; }
+
+    .info {
+        padding: 12px;
+        font-size: 11px;
+        word-break: break-word;
+    }
+
+    .education-item { padding: 14px; }
+    .education-item h3 { font-size: 16px; }
+    .education-item p { font-size: 11px; }
+
+    .close-btn {
+        padding: 10px 20px;
+        font-size: 12px;
+    }
+
+    .tap-label {
+        font-size: 9px;
+        margin-left: 3px;
+    }
+
+    .app-window { max-width: 350px; }
+
+    .phone-screen {
+        min-height: 530px;
+        padding: 30px 18px;
+    }
+
+    .phone-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .ig-avatar {
+        width: 72px;
+        height: 72px;
+    }
+
+    .ig-profile-top { gap: 12px; }
+
+    .ig-stats strong { font-size: 14px; }
+    .ig-stats span { font-size: 9px; }
+}
+
+@media (max-width: 380px) {
+    .sidebar {
+        width: 34%;
+        padding: 50px 7px 22px;
+    }
+
+    .main-content {
+        width: 66%;
+        margin-left: 34%;
+    }
+
+    .profile-container {
+        width: 90px;
+        height: 90px;
+    }
+
+    .sidebar h1 { font-size: 18px; }
+
+    nav button {
+        font-size: 9px;
+        gap: 5px;
+        padding: 8px 4px;
+    }
+
+    nav button .nav-icon {
+        width: 23px;
+        height: 23px;
+        min-width: 23px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="profile-container">
+        <div class="profile-flipper">
+            <img src="photo.jpeg" alt="My Profile Picture" class="profile profile-front">
+            <img src="img.jpg" alt="My Profile Picture" class="profile profile-back">
+        </div>
+    </div>
+
+    <h1>KC JAO</h1>
+
+    <div class="sidebar-line"></div>
+
+    <nav>
+        <button onclick="openSection('home', this)">
+            <span class="nav-icon"><i class="fas fa-house"></i></span>
+            <span class="nav-text">Home</span>
+            <span class="nav-star">✦</span>
+        </button>
+
+        <button onclick="openSection('about', this)">
+            <span class="nav-icon"><i class="fas fa-user"></i></span>
+            <span class="nav-text">About</span>
+            <span class="nav-star">✦</span>
+        </button>
+
+        <button onclick="openSection('contact', this)">
+            <span class="nav-icon"><i class="fas fa-envelope"></i></span>
+            <span class="nav-text">Contact</span>
+            <span class="nav-star">✦</span>
+        </button>
+
+        <button onclick="openSection('education', this)">
+            <span class="nav-icon"><i class="fas fa-graduation-cap"></i></span>
+            <span class="nav-text">Education</span>
+            <span class="nav-star">✦</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        ✧ © 2026 Personal Resume ✧
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <div class="welcome" id="welcome">
+        <div class="welcome-box">
+            <h1>WELCOME! <span>👋</span></h1>
+        </div>
+    </div>
+
+    <!-- HOME -->
+
+    <section class="book-panel" id="home">
+        <h2>
+            <i class="fas fa-house education-icon"></i>
+            Home 🏡
+        </h2>
+
+        <p>
+            Hello! I am a student who enjoys learning,
+            discovering new things, and improving my skills.
+            This is a little introduction to who I am,
+            my educational background, interests, and experiences.
+            Feel free to explore and get to know me better!
+        </p>
+
+        <button class="close-btn" onclick="closeSection()">
+            <i class="fas fa-arrow-left"></i>
+            Close Page
+        </button>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="book-panel" id="about">
+        <h2>
+            <i class="fas fa-user"></i>
+            About Me
+        </h2>
+
+        <div class="about-intro">
+            <p>
+                I am a dedicated and motivated student
+                who is eager to learn new things and develop
+                my knowledge and abilities.
+            </p>
+
+            <p>
+                I enjoy exploring new ideas, improving my
+                skills, and gaining experiences that will
+                help me grow both academically and personally.
+                I believe that learning and hard work are
+                important steps toward achieving my goals.
+            </p>
+        </div>
+
+        <h2 class="hobbies-title">
+            <i class="fas fa-heart"></i>
+            My Hobbies
+        </h2>
+
+        <div class="hobbies-container">
+            <div class="hobby-item"><span>🎧</span><p>Listening to Music</p></div>
+            <div class="hobby-item"><span>📖</span><p>Reading</p></div>
+            <div class="hobby-item"><span>🎬</span><p>Watching Movies</p></div>
+            <div class="hobby-item"><span>📸</span><p>Taking Pictures</p></div>
+            <div class="hobby-item"><span>🎨</span><p>Creative Activities</p></div>
+            <div class="hobby-item"><span>🌿</span><p>Exploring New Things</p></div>
+        </div>
+
+        <div class="info">
+            <strong>
+                <i class="fas fa-location-dot"></i>
+                Address:
+            </strong>
+            <br>
+            Zone 5, Bulan, Sorsogon
+        </div>
+
+        <button class="close-btn" onclick="closeSection()">
+            <i class="fas fa-arrow-left"></i>
+            Close Page
+        </button>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="book-panel" id="contact">
+        <h2>
+            <i class="fas fa-envelope"></i>
+            Contact Me 💌
+        </h2>
+
+        <p class="contact-intro">
+            Feel free to contact me through the following information.
+        </p>
+
+        <div class="info">
+            <strong><i class="fas fa-phone"></i> Phone:</strong>
+            <br>
+            <a href="#" class="contact-link" onclick="openApp('phone'); return false;">
+                09813148003
+                <span class="tap-label"><i class="fas fa-hand-pointer"></i> TAP ME</span>
+            </a>
+        </div>
+
+        <div class="info">
+            <strong><i class="fas fa-envelope"></i> Email:</strong>
+            <br>
+            <a href="#" class="contact-link" onclick="openApp('email'); return false;">
+                keycjao@gmail.com
+                <span class="tap-label"><i class="fas fa-hand-pointer"></i> TAP ME</span>
+            </a>
+        </div>
+
+        <div class="info">
+            <strong><i class="fab fa-instagram"></i> Instagram:</strong>
+            <br>
+            <a href="#" class="contact-link" onclick="openApp('instagram'); return false;">
+                @Kyc_0ng
+                <span class="tap-label"><i class="fas fa-hand-pointer"></i> TAP ME</span>
+            </a>
+        </div>
+
+        <div class="info">
+            <strong><i class="fab fa-github"></i> GitHub:</strong>
+            <br>
+            <a href="#" class="contact-link" onclick="openApp('github'); return false;">
+                @keycjj
+                <span class="tap-label"><i class="fas fa-hand-pointer"></i> TAP ME</span>
+            </a>
+        </div>
+
+        <button class="close-btn" onclick="closeSection()">
+            <i class="fas fa-arrow-left"></i>
+            Close Page
+        </button>
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section class="book-panel" id="education">
+        <h2>
+            <i class="fas fa-graduation-cap"></i>
+            Educational Background 🎓
+        </h2>
+
+        <div class="education-timeline">
+            <div class="education-item">
+                <h3><i class="fas fa-university"></i> College</h3>
+                <p>Sorsogon State University</p>
+            </div>
+
+            <div class="education-item">
+                <h3><i class="fas fa-school"></i> Senior High School</h3>
+                <p>Bulan National High School</p>
+            </div>
+
+            <div class="education-item">
+                <h3><i class="fas fa-school"></i> Junior High School</h3>
+                <p>Bulan National High School</p>
+            </div>
+
+            <div class="education-item">
+                <h3><i class="fas fa-book"></i> Elementary</h3>
+                <p>Bulan South Central School</p>
+            </div>
+        </div>
+
+        <button class="close-btn" onclick="closeSection()">
+            <i class="fas fa-arrow-left"></i>
+            Close Page
+        </button>
+    </section>
+
+</main>
+
+<!-- CONTACT POPUPS -->
+
+<div class="contact-overlay" id="contactOverlay" onclick="overlayClick(event)">
+
+    <div class="app-window" id="appWindow">
+
+        <button class="app-close" onclick="closeApp()">
+            <i class="fas fa-xmark"></i>
+        </button>
+
+        <!-- PHONE APP -->
+
+        <div class="phone-screen app-content" id="phoneApp">
+
+            <div class="phone-status">
+                <span>9:41</span>
+                <span>
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-full"></i>
+                </span>
+            </div>
+
+            <img src="selfie.jpg" class="phone-avatar" alt="KC JAO">
+
+            <h2>KC JAO</h2>
+
+            <div class="number">09813148003</div>
+
+            <div class="call-status" id="callStatus">Mobile Call</div>
+
+            <div class="call-actions">
+                <button class="call-action" onclick="toggleCallOption(this, 'Mute')">
+                    <i class="fas fa-microphone-slash"></i>
+                    Mute
+                </button>
+
+                <button class="call-action end" onclick="endCall()">
+                    <i class="fas fa-phone-slash"></i>
+                    End
+                </button>
+
+                <button class="call-action call" onclick="startCall()">
+                    <i class="fas fa-phone"></i>
+                    Call
+                </button>
+            </div>
+        </div>
+
+        <!-- EMAIL APP -->
+
+        <div class="email-screen app-content" id="emailApp" style="display:none;">
+
+            <div class="email-header">
+                <h2><i class="fas fa-envelope"></i> New Message</h2>
+                <p>Compose an email to KC JAO</p>
+            </div>
+
+            <form id="emailForm" onsubmit="sendEmail(event)">
+
+                <div class="email-field">
+                    <label>TO</label>
+                    <input type="email" value="keycjao@gmail.com" readonly>
+                </div>
+
+                <div class="email-field">
+                    <label>FROM</label>
+                    <input id="emailFrom" type="email" placeholder="Your email address" required>
+                </div>
+
+                <div class="email-field">
+                    <label>SUBJECT</label>
+                    <input id="emailSubject" type="text" placeholder="Enter subject" required>
+                </div>
+
+                <div class="email-field">
+                    <label>MESSAGE</label>
+                    <textarea id="emailMessage" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="send-email-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Message
+                </button>
+
+            </form>
+        </div>
+
+        <!-- INSTAGRAM APP -->
+
+        <div class="ig-screen app-content" id="instagramApp" style="display:none;">
+
+            <div class="ig-topbar">
+                <span><i class="fas fa-arrow-left"></i></span>
+                <h2>Kyc_0ng</h2>
+                <span><i class="fas fa-ellipsis"></i></span>
+            </div>
+
+            <div class="ig-profile">
+
+                <div class="ig-profile-top">
+
+                    <img src="fie.jpg" alt="KC JAO" class="ig-avatar">
+
+                    <div class="ig-stats">
+                        <div>
+                            <strong>6</strong>
+                            <span>Posts</span>
+                        </div>
+
+                        <div>
+                            <strong>5,000</strong>
+                            <span>Followers</span>
+                        </div>
+
+                        <div>
+                            <strong>—</strong>
+                            <span>Following</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="ig-username">KC JAO</div>
+
+                <div class="ig-bio">
+                    Personal Profile ✨<br>
+                    Student | Dreamer | Explorer 🧡<br>
+                    Living, learning and growing.
+                </div>
+
+                <div class="ig-buttons">
+
+                    <button class="ig-follow" id="followButton" onclick="toggleFollow()">
+                        Follow
+                    </button>
+
+                    <a class="ig-message"
+                       href="https://ig.me/m/Kyc_0ng"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Message
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="ig-tabs">
+                <i class="fas fa-table-cells selected"></i>
+                <i class="fas fa-clapperboard"></i>
+                <i class="far fa-user"></i>
+            </div>
+
+            <div class="ig-grid">
+                <div class="ig-grid-item">📸</div>
+                <div class="ig-grid-item">🌸</div>
+                <div class="ig-grid-item">🧡</div>
+                <div class="ig-grid-item">✨</div>
+                <div class="ig-grid-item">🌿</div>
+                <div class="ig-grid-item">☁️</div>
+            </div>
+
+        </div>
+
+        <!-- GITHUB APP -->
+
+        <div class="github-screen app-content" id="githubApp" style="display:none;">
+
+            <div class="github-header">
+                <i class="fab fa-github"></i>
+                <h2>GitHub</h2>
+            </div>
+
+            <div class="github-profile">
+
+                <img src="sel.jpg" alt="KC JAO" class="github-avatar">
+
+                <h3>KC JAO</h3>
+
+                <div class="github-username">@keycjj</div>
+
+                <div class="github-bio">
+                    Student | Future Developer 💻<br>
+                    Learning, creating, and exploring new things.<br>
+                    Welcome to my GitHub profile! 🧡
+                </div>
+
+                <button class="github-follow"
+                        id="githubFollowButton"
+                        onclick="toggleGithubFollow()">
+                    <i class="fas fa-user-plus"></i>
+                    Follow
+                </button>
+
+                <div class="github-stats">
+                    <span><strong>7.1k</strong> Followers</span>
+                    <span><strong>0</strong> Following</span>
+                </div>
+
+            </div>
+
+            <div class="github-repositories">
+
+                <h4>
+                    <i class="fas fa-book"></i>
+                    Popular Repositories
+                </h4>
+
+                <div class="github-repo">
+                    <h5>
+                        <i class="fas fa-book-open"></i>
+                        My-Portfolio
+                    </h5>
+                    <p>My personal resume and portfolio website.</p>
+                    <span>
+                        <i class="fas fa-circle" style="color:#f1e05a;"></i>
+                        HTML
+                    </span>
+                </div>
+
+                <div class="github-repo">
+                    <h5>
+                        <i class="fas fa-book-open"></i>
+                        My-Projects
+                    </h5>
+                    <p>A collection of my learning projects and experiments.</p>
+                    <span>
+                        <i class="fas fa-circle" style="color:#f1e05a;"></i>
+                        HTML
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST MESSAGE -->
+
+<div class="app-toast" id="appToast"></div>
+
+<script>
+
+/* NAVIGATION */
+
+function openSection(sectionId, button) {
+
+    const panels = document.querySelectorAll('.book-panel');
+    const buttons = document.querySelectorAll('nav button');
+
+    panels.forEach(panel => panel.classList.remove('open'));
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById('welcome').style.display = 'none';
+    document.getElementById(sectionId).classList.add('open');
+
+    button.classList.add('active');
+}
+
+function closeSection() {
+
+    document.querySelectorAll('.book-panel').forEach(panel => {
+        panel.classList.remove('open');
+    });
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById('welcome').style.display = 'flex';
+}
+
+/* OPEN CONTACT APP */
+
+function openApp(app) {
+
+    const overlay = document.getElementById('contactOverlay');
+
+    document.querySelectorAll('.app-content').forEach(content => {
+        content.style.display = 'none';
+    });
+
+    if (app === 'phone') {
+        document.getElementById('phoneApp').style.display = 'flex';
+        document.getElementById('callStatus').textContent = 'Mobile Call';
+    }
+
+    if (app === 'email') {
+        document.getElementById('emailApp').style.display = 'block';
+    }
+
+    if (app === 'instagram') {
+        document.getElementById('instagramApp').style.display = 'block';
+    }
+
+    if (app === 'github') {
+        document.getElementById('githubApp').style.display = 'block';
+    }
+
+    document.getElementById('appWindow').scrollTop = 0;
+
+    overlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+/* CLOSE CONTACT APP */
+
+function closeApp() {
+    document.getElementById('contactOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+function overlayClick(event) {
+    if (event.target.id === 'contactOverlay') {
+        closeApp();
+    }
+}
+
+/* PHONE */
+
+function startCall() {
+    document.getElementById('callStatus').textContent =
+        'Calling 09813148003...';
+
+    showToast('Calling 09813148003 📞');
+}
+
+function endCall() {
+    document.getElementById('callStatus').textContent = 'Call ended';
+    showToast('Call ended');
+}
+
+function toggleCallOption(button, name) {
+
+    button.classList.toggle('active');
+
+    showToast(name + (button.classList.contains('active')
+        ? ' turned on'
+        : ' turned off'));
+}
+
+/* EMAIL - OPENS THE VISITOR'S EMAIL APP */
+
+function sendEmail(event) {
+
+    event.preventDefault();
+
+    const from = document.getElementById('emailFrom').value.trim();
+    const subject = document.getElementById('emailSubject').value.trim();
+    const message = document.getElementById('emailMessage').value.trim();
+
+    if (!from || !subject || !message) {
+        showToast('Please complete all fields.');
+        return;
+    }
+
+    const body = message + '\n\nFrom: ' + from;
+
+    const mailto =
+        'mailto:keycjao@gmail.com' +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+    window.location.href = mailto;
+
+    showToast('Opening your email app...');
+}
+
+/* INSTAGRAM FOLLOW */
+
+function toggleFollow() {
+
+    const button = document.getElementById('followButton');
+
+    button.classList.toggle('following');
+
+    if (button.classList.contains('following')) {
+        button.textContent = 'Following';
+        showToast('You are now following KC JAO! 🧡');
+    } else {
+        button.textContent = 'Follow';
+        showToast('You unfollowed KC JAO.');
+    }
+}
+
+/* GITHUB FOLLOW */
+
+function toggleGithubFollow() {
+
+    const button = document.getElementById('githubFollowButton');
+
+    button.classList.toggle('following');
+
+    if (button.classList.contains('following')) {
+        button.innerHTML = '<i class="fas fa-check"></i> Following';
+        showToast('You are now following @keycjj! 🧡');
+    } else {
+        button.innerHTML = '<i class="fas fa-user-plus"></i> Follow';
+        showToast('You unfollowed @keycjj.');
+    }
+}
+
+/* TOAST MESSAGE */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById('appToast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
+}
+
+/* ESC KEY CLOSES POPUP */
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+        closeApp();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
